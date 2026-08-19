@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickCut Video Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Quick<span>Cut</span></div>
+    <button id="exportBtn" class="export">Export Video</button>
+  </header>
+
+  <main class="app">
+    <section class="preview-panel">
+      <div class="preview">
+        <video id="video" controls playsinline></video>
+        <div id="emptyState" class="empty">
+          <div class="icon">▶</div>
+          <h2>Your video preview</h2>
+          <p>Upload a video to start editing.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="playBtn">▶ Play</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <label>Volume
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="1">
+        </label>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h1>Video Editor</h1>
+      <p class="muted">Simple browser-based editing tools.</p>
+
+      <label class="upload">
+        <input id="fileInput" type="file" accept="video/*">
+        <strong>＋ Upload Video</strong>
+        <span>MP4, WebM, MOV and more</span>
+      </label>
+
+      <div class="card">
+        <h3>Trim</h3>
+        <div class="row">
+          <label>Start <input id="start" type="number" min="0" step="0.1" value="0"></label>
+          <label>End <input id="end" type="number" min="0" step="0.1" value="0"></label>
+        </div>
+        <button id="previewTrim">Preview Trim</button>
+      </div>
+
+      <div class="card">
+        <h3>Filters</h3>
+        <div class="filter-grid">
+          <button data-filter="none">Original</button>
+          <button data-filter="grayscale(1)">B&W</button>
+          <button data-filter="sepia(.7)">Sepia</button>
+          <button data-filter="contrast(1.25)">Contrast</button>
+          <button data-filter="brightness(1.15)">Bright</button>
+          <button data-filter="saturate(1.5)">Vivid</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Project</h3>
+        <p id="status">No video loaded.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
